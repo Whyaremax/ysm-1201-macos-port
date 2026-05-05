@@ -1,0 +1,64 @@
+buildscript {
+    repositories {
+        maven { url = 'https://maven.minecraftforge.net' }
+        mavenCentral()
+        gradlePluginPortal()
+    }
+    dependencies {
+        classpath group: 'net.minecraftforge.gradle', name: 'ForgeGradle', version: '[6.0.16,6.2)', changing: true
+    }
+}
+
+apply plugin: 'eclipse'
+apply plugin: 'net.minecraftforge.gradle'
+apply plugin: 'java'
+
+version = mod_version
+group = 'com.elfmcys.yesstevemodel'
+archivesBaseName = 'ysm-2.6.2-forge+mc1.20.1-macos-compat'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+def originalJar = file("${projectDir}/../ysm-2.6.2-forge+mc1.20.1-release.jar")
+
+minecraft {
+    mappings channel: 'official', version: '1.20.1'
+}
+
+repositories {
+    mavenCentral()
+}
+
+dependencies {
+    minecraft "net.minecraftforge:forge:${forge_version}"
+    compileOnly files(originalJar)
+}
+
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
+
+jar {
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+
+    from(zipTree(originalJar)) {
+        exclude 'META-INF/MANIFEST.MF'
+        exclude 'META-INF/*.SF'
+        exclude 'META-INF/*.DSA'
+        exclude 'META-INF/*.RSA'
+        exclude 'META-INF/native/**'
+        exclude 'com/elfmcys/yesstevemodel/YesSteveModel.class'
+        exclude 'com/elfmcys/yesstevemodel/oOO000O000Ooo00OO0O0O0OO.class'
+        exclude 'com/elfmcys/yesstevemodel/OOo0OoO0oOOOOO0ooO0O000O.class'
+        exclude 'com/elfmcys/yesstevemodel/OOo0OoO0oOOOOO0ooO0O000O$*.class'
+    }
+
+    manifest {
+        attributes(
+            'Implementation-Title': 'YesSteveModel macOS compatibility overlay',
+            'Implementation-Version': project.version
+        )
+    }
+}
+
+jar.finalizedBy('reobfJar')
