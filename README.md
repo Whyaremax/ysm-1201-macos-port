@@ -35,6 +35,9 @@ The current overlay keeps the official mod identity and channel/version behavior
 
 It does **not** yet claim full YSM visual parity.
 
+## Support
+Discord: https://discord.gg/h6Gy9EgcWj
+
 ## Build
 
 This repo expects the official jar to exist one directory up at:
